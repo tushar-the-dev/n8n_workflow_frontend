@@ -1,0 +1,243 @@
+.formContainer{
+/* margin: auto; */
+margin-top: 32px;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+column-gap: 32px;
+row-gap: 40px;
+}
+
+.formBlock{
+    /* border: 1px solid black; */
+}
+
+.formBlock.fullSize{
+    grid-column: span 2;
+}
+
+.formLabel{
+font-family: var(--font-inter);
+font-weight: 700;
+font-style: Bold;
+font-size: 12px;
+leading-trim: NONE;
+line-height: 16px;
+letter-spacing: 1.2px;
+vertical-align: middle;
+text-transform: uppercase;
+color: #454652;
+margin-bottom: 8px;
+}
+
+.formInputBlock{
+width: 100%;
+/* height: 47; */
+/* padding-top: 14px; */
+padding-right: 16px;
+/* padding-bottom: 14px; */
+padding-left: 16px;
+opacity: 1;
+border-radius: 8px;
+background-color: #F4F2FC;
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 48px;
+}
+
+.formInputBlock input{
+outline: none;
+border: none;
+font-family: var(--font-inter);
+font-weight: 400;
+font-style: Regular;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 100%;
+letter-spacing: 0px;
+vertical-align: middle;
+background: transparent;
+width: 100%;
+}
+
+.formInputBlock input::placeholder{
+    color:#75768480
+}
+
+.formInputBlock .plusBtn{
+width: 32px;
+height: 32px;
+border-radius: 4px;
+background: #4551AF;
+display: flex;
+justify-content: center;
+align-items: center;
+cursor: pointer;
+
+}
+
+.formInputBlock .plusBtn:hover{
+    opacity: 0.8;
+}
+
+.competitorUrlsBlock{
+margin-top: 10px;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.competitorUrlBlock{
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+padding-top: 4px;
+padding-right: 12px;
+padding-bottom: 4px;
+padding-left: 12px;
+border-radius: 12px;
+background: #C9CFFD;
+flex: none;
+
+}
+
+.competitorUrlBlock p{
+    font-family: var(--font-inter);
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 12px;
+leading-trim: NONE;
+line-height: 16px;
+letter-spacing: 0px;
+vertical-align: middle;
+color: #51577F;
+}
+
+.competitorUrlBlock i{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.linkIcon{
+    margin-right: 24px;
+}
+
+.formFileInputBlock{
+padding-top: 44px;
+padding-bottom: 44px;
+border-style: dashed;
+border-radius: 16px;
+border-width: 2px;
+border-style: dashed;
+dashes: 6, 4;
+border-color: #C5C5D4;
+background-color: #F4F2FC;
+display: flex;
+justify-content: center;
+align-items: center;
+margin-top: 12px;
+
+}
+
+.formFileInputBlock input{
+    display: none;
+}
+
+.fileLabelWrapper{
+/* border: 1px solid black; */
+display: flex;
+justify-content: center;
+flex-direction: column;
+align-items: center;
+}
+
+.fileUploadIconWrapper{
+    width: 48px;
+height: 48px;
+border-radius: 12px;
+display: flex;
+justify-content: center;
+align-items: center;
+background-color: #2B38961A;
+margin-bottom: 12px;
+}
+
+.fileUploadTitle{
+    font-family: var(--font-inter);
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 20px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+margin-bottom: 4px;
+color: #1A1B22;
+
+}
+
+.fileUploadSubtitle{
+    font-family: var(--font-inter);
+font-weight: 400;
+font-style: Regular;
+font-size: 12px;
+leading-trim: NONE;
+line-height: 16px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+color: #454652;
+
+}
+
+.submitBtnWrapper{
+    display: flex;
+}
+
+.submitBtn{
+    margin-left: auto;
+    border: none;
+    outline: none;
+
+/* height: 60px; */
+padding-top: 16px;
+padding-right: 40px;
+padding-bottom: 16px;
+padding-left: 40px;
+border-radius: 8px;
+background: linear-gradient(135deg, #2B3896 0%, #4551AF 100%);
+box-shadow: 0px 4px 6px -4px #2B389633;
+box-shadow: 0px 10px 15px -3px #2B389633;
+cursor: pointer;
+
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 8px;
+
+
+}
+
+.submitBtnText{
+    font-family: var(--font-inter);
+font-weight: 700;
+font-style: Bold;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 28px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+color: #FFFFFF;
+
+}
+
+.submitBtn i{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
