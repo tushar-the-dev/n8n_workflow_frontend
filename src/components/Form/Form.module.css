@@ -1,6 +1,7 @@
 .formContainer{
 /* margin: auto; */
 margin-top: 32px;
+margin-bottom: 50px;
 display: grid;
 grid-template-columns: repeat(2, 1fr);
 column-gap: 32px;
@@ -357,4 +358,4 @@ color: #FFFFFF;
 
 .imagePreviewItem:hover .imagePreviewRemove {
   opacity: 1;
-}
+}   

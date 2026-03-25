@@ -3,6 +3,7 @@ import { useRef, useState, useCallback } from "react";
 import styles from "./Form.module.css";
 
 export default function Form() {
+  const [pageStatus, setPageStatus] = useState("idle");
   const productBriefRef = useRef();
   const visualRef = useRef();
 
@@ -11,6 +12,17 @@ export default function Form() {
   const [productBriefFiles, setProductBriefFiles] = useState([]);
   const [visualFiles, setVisualFiles] = useState([]);
   const [draggingOver, setDraggingOver] = useState(null); // 'brief' | 'visual' | null
+  const [formKey, setFormKey] = useState(0)
+
+
+  const reset = () => {
+  setCompetitors([])
+  setInput('')
+  setProductBriefFiles([])
+  setVisualFiles([])
+  setFormKey(k => k + 1)
+  setDraggingOver(null)
+}
 
   const addCompetitor = () => {
     if (!input.trim()) return;
@@ -76,6 +88,7 @@ export default function Form() {
     productBriefFiles.forEach((f) => formData.append("product_brief", f));
     visualFiles.forEach((f) => formData.append("visual_references", f));
 
+    reset();
     const res = await fetch("http://localhost:8000/submit", {
       method: "POST",
       body: formData,
@@ -84,8 +97,16 @@ export default function Form() {
     console.log(data);
   };
 
+  if (pageStatus === "done"){
+    return (
+      <div>
+        Done
+      </div>
+    )
+  }
+
   return (
-    <form className={styles.formContainer} onSubmit={handleSubmit}>
+    <form  key={formKey} className={styles.formContainer} onSubmit={handleSubmit}>
       {/* Project Name */}
       <div className={styles.formBlock}>
         <p className={styles.formLabel}>Project Name</p>
@@ -168,7 +189,7 @@ export default function Form() {
             <label className={styles.fileUploadTitle}>
               {draggingOver === "brief" ? "Drop files here" : "Upload brief documents"}
             </label>
-            <span className={styles.fileUploadSubtitle}>PDF, DOCX up to 20MB</span>
+            <span className={styles.fileUploadSubtitle}>PDF, DOCX, PNG/JPEG etc.</span>
           </div>
         </div>
 
@@ -211,7 +232,7 @@ export default function Form() {
             <p className={styles.fileUploadTitle}>
               {draggingOver === "visual" ? "Drop images here" : "Drag & drop visuals"}
             </p>
-            <span className={styles.fileUploadSubtitle}>JPG, PNG, WebP up to 50MB</span>
+            <span className={styles.fileUploadSubtitle}>JPG, PNG, WebP etc.</span>
           </div>
         </div>
 
